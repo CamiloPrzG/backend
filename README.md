@@ -239,7 +239,3 @@ php artisan migrate --force
 4. Configurar servidor web (Apache/Nginx)
 5. Configurar HTTPS
 6. Configurar cron jobs para tareas programadas si es necesario
-
-## Licencia
-
-MIT
