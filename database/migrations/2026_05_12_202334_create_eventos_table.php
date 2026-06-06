@@ -23,7 +23,7 @@ return new class extends Migration
             $table->unsignedInteger('asistencia_real')->nullable();
             $table->enum('estado', ['pendiente', 'publicado', 'rechazado'])->default('pendiente');
             $table->foreignId('usuario_id')->constrained('usuarios')->restrictOnDelete();
-            $table->foreignId('localidad_id')->constrained('localidades')->restrictOnDelete();
+            $table->string('localidad_texto');
             $table->foreignId('categoria_id')->constrained('categorias')->restrictOnDelete();
             $table->timestamps();
         });

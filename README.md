@@ -1,59 +1,245 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AlmaNatura - Backend API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend API para la plataforma de agenda cultural rural AlmaNatura, desarrollado con Laravel 12.
 
-## About Laravel
+## Tecnologías
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **PHP**: 8.2+
+- **Framework**: Laravel 12
+- **Autenticación**: Laravel Sanctum
+- **Base de datos**: MySQL
+- **ORM**: Eloquent
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos previos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 o superior
+- Composer
+- MySQL 8.0+
+- Node.js y NPM (para assets)
 
-## Learning Laravel
+## Instalación
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Clonar el repositorio:
+```bash
+git clone <repository-url>
+cd backend
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Instalar dependencias de PHP:
+```bash
+composer install
+```
 
-## Laravel Sponsors
+3. Configurar archivo de entorno:
+```bash
+cp .env.example .env
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. Editar el archivo `.env` y configurar la base de datos:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=almanatura
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
 
-### Premium Partners
+5. Generar clave de aplicación:
+```bash
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. Ejecutar migraciones y seeders:
+```bash
+php artisan migrate --seed
+```
 
-## Contributing
+## Usuarios de prueba
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+El seeder `UsuarioSeeder` crea los siguientes usuarios por defecto:
 
-## Code of Conduct
+### Administrador
+- **Email**: admin@almanatura.com
+- **Contraseña**: admin1234
+- **Rol**: administrador
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Agentes
+- **Email**: juan.perez@almanatura.com
+- **Contraseña**: agente1234
+- **Rol**: agente
 
-## Security Vulnerabilities
+- **Email**: maria.gonzalez@almanatura.com
+- **Contraseña**: agente1234
+- **Rol**: agente
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Base de Datos
 
-## License
+El proyecto utiliza **MySQL 8.0+** como sistema de gestión de bases de datos.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Herramientas recomendadas
+
+- **MySQL Workbench**: Herramienta visual para diseñar, desarrollar y administrar bases de datos MySQL
+- **phpMyAdmin**: Alternativa web para gestión de bases de datos (opcional)
+- **Laravel Tinker**: Consola interactiva de Laravel para interactuar con la base de datos
+
+### Configuración
+
+La configuración de la base de datos se realiza en el archivo `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=almanatura
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
+
+### Estructura de la base de datos
+
+El proyecto incluye las siguientes tablas principales:
+
+- **usuarios**: Almacena información de usuarios (administradores y agentes)
+- **eventos**: Contiene los eventos culturales
+- **categorias**: Clasificación de eventos por tipo
+- **personal_access_tokens**: Tokens de autenticación de Laravel Sanctum
+- **cache**: Tabla de caché del sistema
+- **jobs**: Cola de trabajos en segundo plano
+
+### Gestión con MySQL Workbench
+
+Para conectar con MySQL Workbench:
+
+1. Abre MySQL Workbench
+2. Crea una nueva conexión con los siguientes parámetros:
+   - Hostname: 127.0.0.1
+   - Port: 3306
+   - Username: root (o el usuario configurado)
+   - Password: tu contraseña de MySQL
+3. Conecta y selecciona la base de datos `almanatura`
+
+### Comandos útiles de Laravel
+
+```bash
+# Ejecutar migraciones (crear/actualizar tablas)
+php artisan migrate
+
+# Revertir la última migración
+php artisan migrate:rollback
+
+# Ejecutar seeders (poblar datos de prueba)
+php artisan db:seed
+
+# Reiniciar la base de datos (migraciones + seeders)
+php artisan migrate:fresh --seed
+
+# Acceder a la consola interactiva (Tinker)
+php artisan tinker
+```
+
+## Ejecución en desarrollo
+
+### Servidor de desarrollo
+```bash
+php artisan serve
+```
+El servidor estará disponible en `http://127.0.0.1:8000`
+
+### Con comandos de composer
+```bash
+composer run dev
+```
+Este comando ejecuta simultáneamente:
+- Servidor Laravel
+- Queue listener
+- Logs (Pail)
+- Vite para assets
+
+## Estructura del proyecto
+
+```
+backend/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   └── Api/
+│   │   │       ├── AuthController.php
+│   │   │       ├── EventoController.php
+│   │   │       ├── CategoriaController.php
+│   │   │       └── AgenteController.php
+│   │   ├── Middleware/
+│   │   │   ├── SoloAdmin.php
+│   │   │   └── CheckUserActive.php
+│   │   └── Requests/
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Evento.php
+│   │   └── Categoria.php
+│   └── Providers/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│       └── UsuarioSeeder.php
+├── routes/
+│   └── api.php
+└── .env.example
+```
+
+## Endpoints de la API
+
+### Autenticación
+- `POST /api/login` - Iniciar sesión
+- `POST /api/logout` - Cerrar sesión
+- `GET /api/me` - Obtener usuario autenticado
+
+### Eventos
+- `GET /api/eventos` - Listar eventos públicos
+- `GET /api/eventos?gestion=1` - Listar eventos para gestión (requiere autenticación)
+- `GET /api/eventos/{id}` - Obtener detalle de evento
+- `POST /api/eventos` - Crear evento (solo administrador)
+- `PUT /api/eventos/{id}` - Actualizar evento (solo administrador)
+- `DELETE /api/eventos/{id}` - Eliminar evento (solo administrador)
+
+### Categorías
+- `GET /api/categorias` - Listar categorías
+
+### Agentes
+- `GET /api/agentes` - Listar agentes (solo administrador)
+- `POST /api/agentes` - Crear agente (solo administrador)
+- `PUT /api/agentes/{id}` - Actualizar agente (solo administrador)
+- `DELETE /api/agentes/{id}` - Eliminar agente (solo administrador)
+
+### Contacto
+- `POST /api/contacto` - Enviar mensaje de contacto
+
+## Seguridad
+
+- Autenticación mediante tokens API (Sanctum)
+- Middleware para verificar rol de administrador
+- Middleware para verificar estado activo del usuario
+- Validación de datos en requests
+- Protección contra CSRF
+- Sanitización de inputs
+
+## Despliegue en producción
+
+1. Configurar variables de entorno en producción
+2. Optimizar la aplicación:
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+3. Ejecutar migraciones:
+```bash
+php artisan migrate --force
+```
+4. Configurar servidor web (Apache/Nginx)
+5. Configurar HTTPS
+6. Configurar cron jobs para tareas programadas si es necesario
+
+## Licencia
+
+MIT

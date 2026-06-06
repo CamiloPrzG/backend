@@ -15,22 +15,59 @@ class EventoController extends Controller
      * ================= OBTENER EVENTOS (INDEX) =================
      * Devuelve una lista de eventos según el rol del usuario autenticado.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $user = request()->user();
+        $user = auth('sanctum')->user();
 
-        if (!$user) {
+        if (!$request->query('gestion') || !$user) {
+            $validated = $request->validate([
+                'q' => ['nullable', 'string', 'max:120'],
+                'localidad' => ['nullable', 'string', 'max:120'],
+                'fecha' => ['nullable', 'date'],
+                'categoria_id' => ['nullable', 'integer', 'exists:categorias,id'],
+                'page' => ['nullable', 'integer', 'min:1'],
+                'per_page' => ['nullable', 'integer', 'min:1', 'max:24'],
+            ]);
+
+            $query = Evento::query()
+                ->with('categoria')
+                ->where('estado', 'publicado');
+
+            if (!empty($validated['q'])) {
+                $search = $validated['q'];
+                $query->where(function ($builder) use ($search) {
+                    $builder
+                        ->where('titulo', 'like', "%{$search}%")
+                        ->orWhere('descripcion', 'like', "%{$search}%")
+                        ->orWhere('localidad_texto', 'like', "%{$search}%");
+                });
+            }
+
+            if (!empty($validated['localidad'])) {
+                $query->where('localidad_texto', 'like', "%{$validated['localidad']}%");
+            }
+
+            if (!empty($validated['fecha'])) {
+                $query->whereDate('fecha', $validated['fecha']);
+            }
+
+            if (!empty($validated['categoria_id'])) {
+                $query->where('categoria_id', $validated['categoria_id']);
+            }
+
+            $perPage = (int) ($validated['per_page'] ?? 6);
+
             return response()->json(
-                Evento::query()->where('estado', 'publicado')->latest()->get()
+                $query->orderBy('fecha')->orderBy('hora')->paginate($perPage)
             );
         }
 
         if ($user->rol === 'administrador') {
-            return response()->json(Evento::query()->latest()->get());
+            return response()->json(Evento::query()->with('usuario')->latest()->get());
         }
 
         return response()->json(
-            Evento::query()->where('usuario_id', $user->id)->latest()->get()
+            Evento::query()->with('usuario')->where('usuario_id', $user->id)->latest()->get()
         );
     }
 
@@ -78,7 +115,7 @@ class EventoController extends Controller
     public function show(string $id)
     {
         $evento = Evento::findOrFail($id);
-        $user = request()->user();
+        $user = auth('sanctum')->user();
 
         if (!$user && $evento->estado !== 'publicado') {
             return response()->json(['message' => 'No encontrado.'], 404);
@@ -86,6 +123,11 @@ class EventoController extends Controller
 
         if ($user && $user->rol !== 'administrador' && $evento->usuario_id !== $user->id && $evento->estado !== 'publicado') {
             return response()->json(['message' => 'No autorizado.'], 403);
+        }
+
+        if ($evento->estado === 'publicado') {
+            $evento->increment('vistas');
+            $evento->refresh();
         }
 
         return response()->json($evento);

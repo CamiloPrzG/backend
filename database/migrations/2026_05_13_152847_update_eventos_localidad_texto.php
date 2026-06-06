@@ -12,9 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('eventos', function (Blueprint $table) {
-            $table->dropForeign(['localidad_id']);
-            $table->dropColumn('localidad_id');
-            $table->string('localidad_texto')->after('mapa_url');
+            if (Schema::hasColumn('eventos', 'localidad_id')) {
+                $table->dropForeign(['localidad_id']);
+                $table->dropColumn('localidad_id');
+            }
+
+            if (!Schema::hasColumn('eventos', 'localidad_texto')) {
+                $table->string('localidad_texto')->after('mapa_url');
+            }
         });
 
         Schema::dropIfExists('localidades');
@@ -25,17 +30,24 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::create('localidades', function (Blueprint $table) {
-            $table->id();
-            $table->string('nombre_localidad');
-            $table->string('comuna');
-            $table->string('region');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('localidades')) {
+            Schema::create('localidades', function (Blueprint $table) {
+                $table->id();
+                $table->string('nombre_localidad');
+                $table->string('comuna');
+                $table->string('region');
+                $table->timestamps();
+            });
+        }
 
         Schema::table('eventos', function (Blueprint $table) {
-            $table->dropColumn('localidad_texto');
-            $table->foreignId('localidad_id')->constrained('localidades')->restrictOnDelete();
+            if (Schema::hasColumn('eventos', 'localidad_texto')) {
+                $table->dropColumn('localidad_texto');
+            }
+
+            if (!Schema::hasColumn('eventos', 'localidad_id')) {
+                $table->foreignId('localidad_id')->constrained('localidades')->restrictOnDelete();
+            }
         });
     }
 };

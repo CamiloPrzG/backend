@@ -30,5 +30,27 @@ class UsuarioSeeder extends Seeder
                 'esta_activo' => true,
             ]
         );
+
+        User::firstOrCreate(
+            ['correo_electronico' => 'juan.perez@almanatura.com'],
+            [
+                'nombre' => 'Juan',
+                'apellido' => 'Pérez',
+                'contrasena' => bcrypt('agente1234'),
+                'rol' => 'agente',
+                'esta_activo' => true,
+            ]
+        );
+
+        User::firstOrCreate(
+            ['correo_electronico' => 'maria.gonzalez@almanatura.com'],
+            [
+                'nombre' => 'María',
+                'apellido' => 'González',
+                'contrasena' => bcrypt('agente1234'),
+                'rol' => 'agente',
+                'esta_activo' => true,
+            ]
+        );
     }
 }
